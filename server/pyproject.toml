@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resolve-color-mcp"
+version = "0.1.0"
+description = "MCP server that grades DaVinci Resolve clips to match a reference image"
+requires-python = ">=3.10"
+dependencies = ["mcp==2.4.0", "pillow"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["perf: timing-sensitive test (runs by default; deselect with -m 'not perf')"]

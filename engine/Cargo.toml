@@ -1,0 +1,18 @@
+[package]
+name = "colormatch_engine"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "webp", "bmp"] }
+rayon = "1.12"
+pyo3 = { version = "0.30", optional = true, features = ["extension-module"] }
+
+[features]
+python = ["dep:pyo3"]
+
+[profile.release]
+lto = "thin"

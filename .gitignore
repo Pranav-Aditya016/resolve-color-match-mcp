@@ -1,0 +1,8 @@
+target/
+.venv/
+__pycache__/
+*.pyd
+work/
+*.egg-info/
+.superpowers/
+templates/*.drx
